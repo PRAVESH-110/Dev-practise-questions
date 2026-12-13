@@ -1,5 +1,5 @@
 //Aggregation pipelines (use aggregation to solve)
-
+//we use aggregation to access/ transform data asross multiple stages or multi-stage transformations.
 orders
 {
   _id,
@@ -23,6 +23,13 @@ db.orders.aggregate([
         $group:{
             _id: "$status",
             count: { $sum: 1 }
+        }
+    }
+])
+db.orders.aggregate([
+    {
+        $match:{
+            name:"I-phone"
         }
     }
 ])
